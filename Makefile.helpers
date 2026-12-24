@@ -4,7 +4,6 @@
 
 EDITOR ?= vim
 
-DEFAULT_HELP_TARGET ?= help/short
 HELP_FILTER ?= .*
 
 # Color definitions - more efficient than shell calls
@@ -14,7 +13,7 @@ RED := \x1b[31;01m
 RESET := \x1b[0m
 
 # Declare phony targets
-.PHONY: default help help/all help/short help/generate test/assert test/assert-set test/assert-unset
+.PHONY: help help/all help/short help/generate test/assert test/assert-set test/assert-unset
 
 # Ensures that a variable is defined and non-empty
 define assert-set
@@ -36,8 +35,6 @@ test/assert-unset:
 
 test/assert: test/assert-set test/assert-unset
 	@exit 0
-
-default:: $(DEFAULT_HELP_TARGET)
 
 ## Help screen
 help:

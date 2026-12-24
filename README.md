@@ -1,22 +1,36 @@
 <div align="center">
   <h1>mac-setup</h1>
-  <p>Opinionated macOS setup for infrastructure and platform engineering</p>
+  <p>Opinionated macOS setup for infrastructure and platform engineering.</p>
   <p>
-    <!-- Build Status -->
-    <a href="https://github.com/hansohn/mac-setup/actions/workflows/shellcheck.yml"><img src="https://img.shields.io/github/actions/workflow/status/hansohn/mac-setup/shellcheck.yml?style=for-the-badge"></a>
-    <!-- Github Tag -->
-    <a href="https://github.com/hansohn/mac-setup/tags/"><img src="https://img.shields.io/github/v/tag/hansohn/mac-setup?style=for-the-badge&sort=semver"></a>
+    <!-- CI -->
+    <a href="https://github.com/hansohn/mac-setup/actions/workflows/ci.yml"><img alt="CI" src="https://img.shields.io/github/actions/workflow/status/hansohn/mac-setup/ci.yml?branch=main&label=CI&style=for-the-badge"></a>
+    <!-- Tag -->
+    <a href="https://github.com/hansohn/mac-setup/tags"><img alt="Tag" src="https://img.shields.io/github/v/tag/hansohn/mac-setup?sort=semver&style=for-the-badge"></a>
     <!-- License -->
-    <a href="https://github.com/hansohn/mac-setup/blob/main/LICENSE.md"><img src="https://img.shields.io/github/license/hansohn/mac-setup.svg?style=for-the-badge"></a>
+    <a href="LICENSE"><img alt="License" src="https://img.shields.io/github/license/hansohn/mac-setup?style=for-the-badge"></a>
+  </p>
+  <p>
+    <a href="#installation">Installation</a> •
+    <a href="#whats-included">What's Included</a> •
+    <a href="#configuration">Configuration</a> •
+    <a href="#development">Development</a> •
+    <a href="#contributing">Contributing</a>
   </p>
 </div>
 
-## Description
+## Overview
 
 This repo sets up a macOS machine for infrastructure and platform work — the Terraform, Ansible, Kubernetes and AWS toolchains, plus the shell, editor and terminal configuration I use daily. Like most setup repos it is a continuous work in progress, updated as the systems I work on evolve and my tool preferences change.
 
-What's Included
----------------
+## Highlights
+
+- **One declarative package list** // Formulae, casks, Mac App Store apps and taps live in the [`Brewfile`](Brewfile), installed with a single `brew bundle install`
+- **Profiles** // Optional `work` and `personal` overlays, plus a gitignored `Brewfile.local` for one machine
+- **Idempotent** // `install.sh` is safe to re-run; every step is guarded
+- **Dotfiles and Neovim as their own repos** // Cloned and linked, not vendored, so they update independently
+- **Drift detection** // `make brew/drift` lists what is installed but not declared
+
+## What's Included
 
 Everything installable is declared in [`Brewfile`](Brewfile) — formulae, casks, Mac App Store apps and taps — and installed by `install.sh` with a single `brew bundle install`. What follows is a summary by area, not an inventory.
 
@@ -105,8 +119,7 @@ The neovim config is separate again: [hansohn/nvim](https://github.com/hansohn/n
 - [solarized](https://ethanschoonover.com/solarized/)
 - [tokyonight](https://github.com/folke/tokyonight.nvim)
 
-Prerequisites
--------------
+## Prerequisites
 
 [`preflight.sh`](preflight.sh) handles the host prerequisites and is sourced by the installer, so there is nothing to run by hand. It installs the [Command line Tools for Xcode](https://developer.apple.com/xcode/) if they are absent — Homebrew and several other tools require them — waiting for the GUI installer to finish rather than racing it, and caches sudo for the length of the run so `customizations/` does not stop for a password an hour in.
 
@@ -114,8 +127,7 @@ Rosetta 2 is opt-in. No cask in the [`Brewfile`](Brewfile) needs it; it is worth
 
 Two things still have to happen by hand before you start. Sign into the **App Store**, or the four `mas` entries in the Brewfile will fail — `mas signin` has not worked since macOS 10.13. And you will need **Administrator permissions** throughout.
 
-Installation
-------------
+## Installation
 
 Note that this replaces your shell and editor configuration — see [Dotfiles](#dotfiles) for exactly which paths are affected and where the originals are archived.
 
@@ -134,6 +146,10 @@ $ ./install.sh
 
 `install.sh` is safe to re-run. Every step is guarded, so running it again updates an existing machine rather than reinstalling it. Enjoy!
 
+## Configuration
+
+Settings live in `config.sh`, copied from [`config.sh.example`](config.sh.example).
+
 ### Naming conventions
 
 Settings in `config.sh` follow four rules, so a new one has an obvious name:
@@ -148,3 +164,37 @@ Settings in `config.sh` follow four rules, so a new one has an obvious name:
 One exception: a variable another tool defines keeps that tool's name. `SHOW_AWS_PROMPT` and `DEFAULT_USER` are read by oh-my-zsh, so renaming them to fit the table would silently disable what they control.
 
 Anything early in the run must stay **bash 3.2 compatible** — `/bin/bash` on a factory Mac is 3.2.57, and [`preflight.sh`](preflight.sh) executes before Homebrew installs bash 5. No `${var,,}`, `mapfile`, or associative arrays there.
+
+## Development
+
+```bash
+make help    # list targets
+make lint    # run shellcheck, yamllint, actionlint and zizmor
+make test    # run tests
+make validate  # parse the Brewfile (macOS, needs Homebrew)
+```
+
+Lint tools needed locally: [shellcheck](https://www.shellcheck.net/), [yamllint](https://yamllint.readthedocs.io/),
+[actionlint](https://github.com/rhysd/actionlint) and [zizmor](https://docs.zizmor.sh/).
+
+> [!TIP]
+> Add a `## Help text` comment above a target to list it in `make help`.
+
+## Security
+
+To report a vulnerability, see the [Security Policy](https://github.com/hansohn/.github/blob/HEAD/SECURITY.md).
+Do not open a public issue.
+
+## Contributing
+
+Contributions are welcome. See the [Contributing Guide](https://github.com/hansohn/.github/blob/HEAD/CONTRIBUTING.md)
+for the full workflow.
+
+- Report bugs via [Bug Reports](https://github.com/hansohn/mac-setup/issues/new?template=bug-report.yml)
+- Request features via [Feature Requests](https://github.com/hansohn/mac-setup/issues/new?template=feature-request.yml)
+- Ask for help via [Support Requests](https://github.com/hansohn/mac-setup/issues/new?template=support-request.yml)
+- Follow the [Code of Conduct](https://github.com/hansohn/.github/blob/HEAD/CODE_OF_CONDUCT.md)
+
+## License
+
+MIT. See [LICENSE](LICENSE).
