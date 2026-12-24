@@ -4,6 +4,22 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased](unreleased)
 
+FEATURES:
+
+- aligned with hansohn/repo-template: .editorconfig, .gitattributes,
+  .yamllint, release-note categories, a Conventional Commits check on PR
+  titles, the shared Renovate config, and a README in the template layout
+- `make lint` runs shellcheck, yamllint, actionlint and zizmor, and `ci`
+  runs it on pushes to main and on pull requests. It replaces the lint
+  workflow, which ran on every branch push and posted to Slack
+- LICENSE.md is renamed LICENSE
+
+BREAKING CHANGES:
+
+- bootstrap.sh, the deprecated shim for install.sh, is removed as announced
+  in 1.0.0. `make` with no target now runs `all` rather than printing help;
+  use `make help`
+
 ## [1.0.0](https://github.com/hansohn/mac-setup/compare/0.9.0..1.0.0) (Aug 26, 2026)
 
 FEATURES:
