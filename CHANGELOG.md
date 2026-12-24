@@ -4,6 +4,8 @@ This project adheres to [Semantic Versioning](http://semver.org/).
 
 ## [Unreleased](unreleased)
 
+## [2.0.0](https://github.com/hansohn/mac-setup/compare/1.0.0..2.0.0) (Dec 24, 2026)
+
 FEATURES:
 
 - aligned with hansohn/repo-template: .editorconfig, .gitattributes,
